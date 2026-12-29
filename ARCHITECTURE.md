@@ -133,6 +133,7 @@ any ──pause──▶ paused ──resume──▶ previous
 
 - **Local only:** the Fastify server binds to `127.0.0.1:5174`. There's no login, because it's never deployed.
 - **Storage:** `apps/curator/data/curator.db` via Node's built-in `node:sqlite`, so there's no native compile on Windows. Back it up by committing it to the private repository.
+- **Dependencies** (curator only, never shipped in the app): `fastify`, `react`, `react-dom`, `zod`, `@year-dial/core`; for development `vite`, `@vitejs/plugin-react`, `tsx` and type packages. The API also refuses requests whose `Host` is not `127.0.0.1`/`localhost` (DNS rebinding) and writes from other origins.
 
 ### MusicBrainz client
 
@@ -154,6 +155,7 @@ any ──pause──▶ paused ──resume──▶ previous
    - Write `manifest.json` with the sha256 of each file.
    - Validate everything with the `packages/core` zod schemas, then show a diff summary.
    - Copy the same output into `apps/mobile/assets/library/` (the seed library).
+   - Categories without approved songs are left out of the manifest. Old category versions stay in `library-site` (apps with an older manifest may still fetch them); the seed keeps only the current ones.
    - You commit and push yourself.
 
 ## 5. Hosting and delivery

@@ -12,7 +12,7 @@ _Last updated: 2026-12-29_
 | 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
 | 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
 | 6 · Planning documents | ✅ PLAN.md approved |
-| 7 · Implementation | ⏳ M1 done, M2 next |
+| 7 · Implementation | ⏳ M2: T2.1–T2.4 done, T2.5 (hosting) next |
 
 ## Milestones
 
@@ -20,7 +20,7 @@ _Last updated: 2026-12-29_
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
 | M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main`, CI green (confirmed by owner) |
-| M2 | Curator tool | ⬜ | |
+| M2 | Curator tool | ⏳ | T2.1–T2.4 done on branch `m2-curator`. T2.5 hosting is next (needs you) |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
 | M5 | Game flow | ⬜ | |
@@ -50,3 +50,7 @@ _Last updated: 2026-12-29_
 - 2026-12-29: T1.3 scoring done (112 tests in core). `totals` takes the team list as well as the rounds, so teams without points still appear.
 - 2026-12-29: T1.4 song selection done (124 tests in core). Signatures differ a little from PLAN.md: `buildPool(categories)` and `drawSongs(pool, history, count, rng)`, because the no-repeat rule needs the game length and the link fallback makes the preferred service irrelevant for the pool.
 - 2026-12-29: T1.5 game state machine done (167 tests in core, 100 % lines, 97.6 % branches; `npm run coverage -w packages/core`). Beyond the plan: skipSong accepts `null` when no replacement is left, which shortens the game.
+- 2026-12-29: T2.1 curator scaffold done. Fastify API on 127.0.0.1:5174, Vite UI on 127.0.0.1:5173, `node:sqlite` with a migrations runner; `001_init.sql` is exactly DATABASE.md §2 plus the 4 categories. The API refuses unknown `Host` headers and writes from other origins.
+- 2026-12-29: T2.2 MusicBrainz client done. 1 request/s queue, up to 3 retries on 503 (1 s, 2 s, 4 s), 7-day `mb_cache`. Year = earliest dated Official release; `first-release-date` only as a fallback, flagged in the editor. The fixtures in `apps/curator/server/__fixtures__` are **hand-written** in the MusicBrainz JSON format with invented songs, not recorded, because recording needs your contact in the User-Agent. Search stays off until `MB_CONTACT_URL` is set in `apps/curator/.env`.
+- 2026-12-29: T2.3 song editor done: song list with counts per category, MusicBrainz search, editor with evidence table, live link checks, "Year verified", categories and notes. Changing the year unticks "Year verified". Approval needs a verified year and at least one *allowed* link; the same rules run in the UI and the API (`apps/curator/shared/rules.ts`). Adding a song by hand also works.
+- 2026-12-29: T2.4 publish done. Writes `library-site/v1/` (+ `_headers`) and `apps/mobile/assets/library/`; versions go up only when a category's songs change (compared with the last published file, so no schema change was needed); `libraryVersion` is `YYYY.MM.DD-n`. 220 tests in total (53 curator, 167 core). Checked in the browser: add by hand, approve, MusicBrainz flow (against fixtures) and publish (into a scratch folder). Not yet tried against the live MusicBrainz.

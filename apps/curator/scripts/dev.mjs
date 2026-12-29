@@ -2,14 +2,13 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
+// Fixed command lines, no user input. A shell is needed on Windows to run npm.
 const commands = [
-  ['tsx', 'watch', '--clear-screen=false', 'server/main.ts'],
-  ['vite', '--open'],
+  'npm exec -- tsx watch --clear-screen=false server/main.ts',
+  'npm exec -- vite --open',
 ];
 
-const children = commands.map((args) =>
-  spawn('npm', ['exec', '--', ...args], { stdio: 'inherit', shell: true }),
-);
+const children = commands.map((command) => spawn(command, { stdio: 'inherit', shell: true }));
 
 function stopAll(code) {
   for (const child of children) child.kill();
