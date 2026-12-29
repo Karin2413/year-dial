@@ -12,13 +12,13 @@ _Last updated: 2026-12-29_
 | 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
 | 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
 | 6 · Planning documents | ✅ PLAN.md approved |
-| 7 · Implementation | ⏳ Started (M0) |
+| 7 · Implementation | ⏳ M0 done, M1 next |
 
 ## Milestones
 
 | M | Name | Status | Notes |
 |---|---|---|---|
-| M0 | Repo, tooling, CI | ⏳ | T0.1 done. T0.2 done (pushed to private GitHub repo; branch protection not set). T0.3 workflow pushed; first green run on GitHub not yet confirmed |
+| M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
 | M1 | Core engine | ⬜ | |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
