@@ -12,14 +12,14 @@ _Last updated: 2026-12-29_
 | 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
 | 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
 | 6 · Planning documents | ✅ PLAN.md approved |
-| 7 · Implementation | ⏳ M1 done, merge pending |
+| 7 · Implementation | ⏳ M1 done, M2 next |
 
 ## Milestones
 
 | M | Name | Status | Notes |
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
-| M1 | Core engine | ✅ | T1.1–T1.5 done on branch `m1-core-engine`. Not yet merged to `main`, so CI has not run on it |
+| M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main` |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
