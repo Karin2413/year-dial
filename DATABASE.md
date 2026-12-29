@@ -5,7 +5,7 @@ There are three stores, each with a clear owner. **No server database exists.**
 | Store | Where | Owner | Contains personal data? |
 |---|---|---|---|
 | Curator DB | `apps/curator/data/curator.db` (your PC) | You | No (music metadata only) |
-| Published library | Cloudflare Pages, public | Generated | No |
+| Published library | Cloudflare Workers static files, public | Generated | No |
 | Device DB | `expo-sqlite` on each phone | The player | Team names (stay on the device) |
 
 ## 1. Published library format (JSON, schemas in `packages/core/schema.ts`)

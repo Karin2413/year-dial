@@ -14,7 +14,7 @@
 └───────────────┬────────────────────────────────────────────┘
                 │ git push (manual)
                 ▼
-     Cloudflare Pages (free static hosting + CDN)
+     Cloudflare Workers static files (free hosting + CDN)
        /v1/manifest.json   /v1/categories/<id>.<ver>.json
                 │ HTTPS GET (anonymous, cached)
                 ▼
@@ -33,7 +33,7 @@ There is **no application server and no user accounts.** Players only download p
 /apps/mobile        Expo SDK 58 app (Expo Router, dev build, not Expo Go)
 /apps/curator       local curation tool: Vite + React UI, Fastify API, node:sqlite
 /packages/core      pure TS: types, zod schemas, scoring, song selection, game state machine
-/library-site       generated static output (committed, deployed by Cloudflare Pages)
+/library-site       generated static output (committed, deployed by Cloudflare Workers)
 /docs/legal         privacy policy and terms (published as pages on library-site)
 ```
 
@@ -160,7 +160,7 @@ any ──pause──▶ paused ──resume──▶ previous
 
 ## 5. Hosting and delivery
 
-- **Cloudflare Pages** deploys `/library-site` from GitHub on push. The free tier is enough. Headers come from `library-site/_headers`:
+- **Cloudflare Workers static files** deploy `/library-site` from GitHub on push (Workers Builds runs `npx wrangler deploy` with the root `wrangler.jsonc`; there is no Worker script). The free tier is enough. Address: `https://year-dial.b96karin.workers.dev`. Headers come from `library-site/_headers`:
   - `manifest.json`: `Cache-Control: public, max-age=300`.
   - Category files have versioned names: `Cache-Control: public, max-age=31536000, immutable`.
 - The privacy policy page is also served there (the Play Store needs a public URL).
@@ -170,7 +170,7 @@ any ──pause──▶ paused ──resume──▶ previous
 | Dependency | Limit | Handling |
 |---|---|---|
 | MusicBrainz | 1 request/s | Queue, backoff on 503, cache responses in `mb_cache` |
-| Cloudflare Pages | Generous, static | ETag, sync at most every 6 h per device, immutable files |
+| Cloudflare Workers static files | Generous, static (requests for static files are free) | ETag, sync at most every 6 h per device, immutable files |
 | Music links | — | Skip-song action, link host allow-list, periodic link check in the curator (Could have) |
 | AdMob / RevenueCat | SDK-managed | Failures never block the game. Ads are simply skipped. |
 
@@ -198,3 +198,4 @@ any ──pause──▶ paused ──resume──▶ previous
 | D3 | Expo / React Native over Flutter | iOS builds from Windows through EAS, one language with the curator |
 | D4 | Local-only curator | No auth or hosting to secure, and the solo curator is on one PC |
 | D5 | All 4 launch categories free, paid packs are **new** categories | A generous first impression, and packs add value instead of locking the basics |
+| D6 | Host the library on Cloudflare Workers static files instead of Cloudflare Pages (owner approved, 2026-12-29) | Cloudflare's dashboard now creates Workers projects; the same `_headers` rules apply and no Worker code runs |

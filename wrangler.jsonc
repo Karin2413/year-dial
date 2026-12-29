@@ -1,0 +1,9 @@
+// Cloudflare Workers static files (ARCHITECTURE.md §5). Publishes only library-site; there is
+// no Worker script. Caching rules come from library-site/_headers.
+{
+  "name": "year-dial",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./library-site",
+  },
+}

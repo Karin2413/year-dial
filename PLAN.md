@@ -95,8 +95,8 @@
 - *Tests:* deterministic output, version bump only on change, sha256 matches, schema-valid.
 
 **T2.5 Hosting** (YOU + AI, needs T2.4)
-- Connect a Cloudflare Pages project to the repository with output dir `library-site`.
-- *Accept:* `https://<project>.pages.dev/v1/manifest.json` returns JSON with the right cache headers.
+- Connect a Cloudflare Workers project to the repository; the root `wrangler.jsonc` publishes `library-site` as static files (decision D6, replacing Pages).
+- *Accept:* `https://year-dial.b96karin.workers.dev/v1/manifest.json` returns JSON with the right cache headers.
 
 ## M3 · Seed library content (YOU, runs in parallel)
 
