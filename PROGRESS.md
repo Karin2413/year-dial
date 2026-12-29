@@ -18,7 +18,7 @@ _Last updated: 2026-12-29_
 
 | M | Name | Status | Notes |
 |---|---|---|---|
-| M0 | Repo, tooling, CI | ⏳ | T0.1 done. T0.2: local commit done, GitHub repository and push still open. T0.3 (CI) open |
+| M0 | Repo, tooling, CI | ⏳ | T0.1 done. T0.2 done (pushed to private GitHub repo; branch protection not set). T0.3 (CI) open |
 | M1 | Core engine | ⬜ | |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
