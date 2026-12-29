@@ -1,12 +1,328 @@
-body {
-  margin: 0;
+/* The curator is a local tool: plain, readable and keyboard friendly. Colours follow the
+   app's light theme (DESIGN_SYSTEM.md) for familiarity only. */
+:root {
+  --bg: #fff4e6;
+  --surface: #ffffff;
+  --text: #1e0b2b;
+  --muted: #5b4a66;
+  --border: #8a6aa3;
+  --accent: #5a2a82;
+  --ok: #0b6b5c;
+  --bad: #b3261e;
+  --notice-bg: #fdf0c4;
   font-family: system-ui, sans-serif;
-  color: #1e0b2b;
-  background: #fff4e6;
+  color: var(--text);
+  background: var(--bg);
 }
 
-main {
+body {
+  margin: 0;
+}
+
+main,
+.top {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 16px 24px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+button {
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button.secondary,
+button.tab {
+  background: transparent;
+  color: var(--accent);
+}
+
+button.tab[aria-current='page'] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  padding: 0;
+  min-height: 0;
+  text-align: left;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+label.check input {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.row input[type='search'] {
+  flex: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.year {
+  width: 9ch;
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: 9rem 1fr 16rem 8rem;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.bad {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--bad);
+  border: 2px solid var(--bad);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.notice {
+  background: var(--notice-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.problems {
+  border-left: 4px solid var(--bad);
+  padding: 4px 12px;
+  margin: 12px 0;
+}
+
+.problems p {
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e3d6ea;
+}
+
+table.evidence {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+table.evidence caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+tr.counted td {
+  font-weight: 700;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 10px;
+  text-transform: capitalize;
+}
+
+.badge.approved {
+  color: var(--ok);
+}
+
+.badge.draft {
+  color: var(--muted);
+}
+
+.badge.retired {
+  color: var(--bad);
+}
+
+.counts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.counts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.counts progress {
+  width: 100%;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+button.result {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search label {
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background-color 120ms ease;
+  }
 }
