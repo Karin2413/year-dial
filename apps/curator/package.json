@@ -1,0 +1,26 @@
+{
+  "name": "@year-dial/curator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only tool to curate and publish the Year Dial song library.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@year-dial/core": "*"
+  }
+}
