@@ -12,14 +12,14 @@ _Last updated: 2026-12-29_
 | 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
 | 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
 | 6 · Planning documents | ✅ PLAN.md approved |
-| 7 · Implementation | ⏳ M0 done, M1 next |
+| 7 · Implementation | ⏳ M1 in progress |
 
 ## Milestones
 
 | M | Name | Status | Notes |
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
-| M1 | Core engine | ⬜ | |
+| M1 | Core engine | ⏳ | T1.1 done (branch `m1-core-engine`). T1.2–T1.5 open |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
@@ -45,3 +45,4 @@ _Last updated: 2026-12-29_
 - 2026-12-29: Discovery completed. The Spotify Developer Policy bans games and quizzes, so the decision is no Spotify API and links only. Concept, design (F) and architecture approved. Planning documents written.
 - 2026-12-29: T0.1 workspace scaffold done. `lint`, `typecheck`, `test`, `format:check` pass (no tests exist yet); `npm audit` reports 0 vulnerabilities (Vitest upgraded to 5). Model switched to Sonnet for routine work.
 - Environment notes: Node 26 is installed, the plan and `.nvmrc` say 24 LTS. Java and Android tools are not installed (needed from M4). The project folder is inside OneDrive, which also syncs `node_modules`.
+- 2026-12-29: T1.1 schemas done (49 tests). Links are only checked for `https:` until T1.2 adds the host allow-list to the schema.

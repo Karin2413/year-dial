@@ -1,2 +1,2 @@
-// Public API of @year-dial/core. Modules are added and re-exported here in milestone M1 (PLAN.md).
-export {};
+// Public API of @year-dial/core. Modules are added here through milestone M1 (PLAN.md).
+export * from './schema';
