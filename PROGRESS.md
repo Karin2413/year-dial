@@ -20,7 +20,7 @@ _Last updated: 2026-12-29_
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
 | M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main`, CI green (confirmed by owner) |
-| M2 | Curator tool | ⏳ | T2.1–T2.4 done, merged to `main`. T2.5 hosting is next (needs you) |
+| M2 | Curator tool | ⏳ | T2.1–T2.4 done, merged to `main`, CI green (confirmed by owner). T2.5 hosting is next (needs you) |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
 | M5 | Game flow | ⬜ | |
