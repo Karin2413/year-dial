@@ -1,0 +1,7 @@
+# Written by the curator on publish (ARCHITECTURE.md §5). Do not edit by hand.
+/*
+  X-Content-Type-Options: nosniff
+/v1/manifest.json
+  Cache-Control: public, max-age=300
+/v1/categories/*
+  Cache-Control: public, max-age=31536000, immutable
