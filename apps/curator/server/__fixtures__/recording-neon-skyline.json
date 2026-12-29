@@ -1,0 +1,106 @@
+{
+  "id": "0b6a3f0e-1c1d-4d7e-9a51-2f3c4b5a6d70",
+  "title": "Neon Skyline",
+  "length": 221000,
+  "video": false,
+  "disambiguation": "",
+  "first-release-date": "1983-11-02",
+  "artist-credit": [
+    {
+      "name": "The Velvet Arcade",
+      "joinphrase": " feat. ",
+      "artist": { "id": "5e9f1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b", "name": "The Velvet Arcade" }
+    },
+    {
+      "name": "Mira Solano",
+      "joinphrase": "",
+      "artist": { "id": "6f0a2b3c-4d5e-4f60-9b0c-1d2e3f4a5b6c", "name": "Mira Solano" }
+    }
+  ],
+  "releases": [
+    {
+      "id": "22222222-3333-4444-8555-666666666666",
+      "title": "Greatest Hits",
+      "status": "Official",
+      "date": "1991-05-20",
+      "country": "XE",
+      "quality": "normal"
+    },
+    {
+      "id": "11111111-2222-4333-8444-555555555555",
+      "title": "Live in Rotterdam",
+      "status": "Bootleg",
+      "date": "1983-11-02",
+      "country": "NL",
+      "quality": "normal"
+    },
+    {
+      "id": "33333333-4444-4555-8666-777777777777",
+      "title": "Neon Skyline",
+      "status": "Official",
+      "date": "1985-03-11",
+      "country": "GB",
+      "quality": "normal"
+    },
+    {
+      "id": "44444444-5555-4666-8777-888888888888",
+      "title": "Neon Skyline",
+      "status": "Official",
+      "date": "1985",
+      "country": "US",
+      "quality": "normal"
+    },
+    {
+      "id": "55555555-6666-4777-8888-999999999999",
+      "title": "Radio Sampler",
+      "status": "Promotion",
+      "date": "",
+      "country": null,
+      "quality": "normal"
+    }
+  ],
+  "relations": [
+    {
+      "type": "free streaming",
+      "target-type": "url",
+      "direction": "forward",
+      "attributes": [],
+      "url": { "id": "a1", "resource": "https://www.youtube.com/watch?v=Ab3dE5gH7jK" }
+    },
+    {
+      "type": "streaming",
+      "target-type": "url",
+      "direction": "forward",
+      "attributes": [],
+      "url": { "id": "a2", "resource": "http://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC" }
+    },
+    {
+      "type": "streaming",
+      "target-type": "url",
+      "direction": "forward",
+      "attributes": [],
+      "url": { "id": "a3", "resource": "https://open.spotify.com/track/7GhIk7Il098yCjg4BQjzvb" }
+    },
+    {
+      "type": "streaming",
+      "target-type": "url",
+      "direction": "forward",
+      "attributes": [],
+      "url": { "id": "a4", "resource": "https://www.deezer.com/track/123456" }
+    },
+    {
+      "type": "free streaming",
+      "target-type": "url",
+      "direction": "forward",
+      "attributes": [],
+      "url": { "id": "a5", "resource": "https://www.youtube.com/watch?v=Zz9yX8wV7uT" }
+    },
+    {
+      "type": "performance",
+      "target-type": "work",
+      "direction": "forward",
+      "attributes": [],
+      "work": { "id": "w1", "title": "Neon Skyline" }
+    }
+  ]
+}

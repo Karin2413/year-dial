@@ -21,6 +21,7 @@
     "fastify": "^5.12.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@year-dial/core": "*"
+    "@year-dial/core": "*",
+    "zod": "^4.6.7"
   }
 }

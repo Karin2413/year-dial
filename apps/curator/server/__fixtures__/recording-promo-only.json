@@ -1,0 +1,16 @@
+{
+  "id": "2d8c5a2a-3e3f-4f90-9c73-4a5e6d7c8f92",
+  "title": "Paper Comets",
+  "first-release-date": "1990-06",
+  "artist-credit": [{ "name": "Juniper Lane", "joinphrase": "" }],
+  "releases": [
+    {
+      "id": "66666666-7777-4888-8999-000000000000",
+      "title": "Summer Sampler",
+      "status": "Promotion",
+      "date": "1990-06",
+      "country": "DE"
+    }
+  ],
+  "relations": []
+}

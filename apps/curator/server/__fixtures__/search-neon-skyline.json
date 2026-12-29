@@ -1,0 +1,47 @@
+{
+  "created": "2026-12-29T10:00:00.000Z",
+  "count": 2,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "0b6a3f0e-1c1d-4d7e-9a51-2f3c4b5a6d70",
+      "score": 100,
+      "title": "Neon Skyline",
+      "length": 221000,
+      "video": false,
+      "artist-credit": [
+        {
+          "name": "The Velvet Arcade",
+          "joinphrase": " feat. ",
+          "artist": { "id": "5e9f1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b", "name": "The Velvet Arcade" }
+        },
+        {
+          "name": "Mira Solano",
+          "artist": { "id": "6f0a2b3c-4d5e-4f60-9b0c-1d2e3f4a5b6c", "name": "Mira Solano" }
+        }
+      ],
+      "first-release-date": "1983-11-02",
+      "releases": [
+        {
+          "id": "11111111-2222-4333-8444-555555555555",
+          "title": "Live in Rotterdam",
+          "status": "Bootleg"
+        }
+      ]
+    },
+    {
+      "id": "1c7b4f1f-2d2e-4e8f-8b62-3f4d5c6b7e81",
+      "score": 87,
+      "title": "Neon Skyline",
+      "length": 305000,
+      "video": false,
+      "disambiguation": "extended mix",
+      "artist-credit": [
+        {
+          "name": "The Velvet Arcade",
+          "artist": { "id": "5e9f1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b", "name": "The Velvet Arcade" }
+        }
+      ]
+    }
+  ]
+}
