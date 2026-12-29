@@ -1,14 +1,9 @@
 /**
  * Published library format (DATABASE.md §1). The curator validates with these schemas on
  * publish and the app validates again on download.
- *
- * Links are only checked for `https:` here. The per-service host allow-list (SECURITY.md §3)
- * is added in T1.2 (`links.ts`).
  */
 import { z } from 'zod';
-
-export const MUSIC_SERVICES = ['spotify', 'youtubeMusic', 'appleMusic', 'youtube'] as const;
-export type MusicService = (typeof MUSIC_SERVICES)[number];
+import { isAllowedLink, MUSIC_SERVICES, type MusicService } from './links';
 
 export const SCHEMA_VERSION = 1;
 export const MIN_YEAR = 1900;
@@ -29,15 +24,19 @@ const year = z
   .min(MIN_YEAR)
   .refine((value) => value <= new Date().getUTCFullYear(), 'must not be in the future');
 
-const httpsUrl = z.url({ protocol: /^https$/ });
+const link = (service: MusicService) =>
+  z
+    .string()
+    .refine((url) => isAllowedLink(service, url), `not an allowed ${service} link`)
+    .optional();
 
 // Unknown services are dropped, so an older app can read a library that added one.
 const links = z
   .object({
-    spotify: httpsUrl.optional(),
-    youtubeMusic: httpsUrl.optional(),
-    appleMusic: httpsUrl.optional(),
-    youtube: httpsUrl.optional(),
+    spotify: link('spotify'),
+    youtubeMusic: link('youtubeMusic'),
+    appleMusic: link('appleMusic'),
+    youtube: link('youtube'),
   })
   .refine(
     (value) => MUSIC_SERVICES.some((service) => value[service] !== undefined),

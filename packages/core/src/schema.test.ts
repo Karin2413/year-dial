@@ -84,6 +84,11 @@ describe('songSchema', () => {
     ['an http link', { links: { spotify: 'http://open.spotify.com/track/1' } }],
     ['a javascript link', { links: { spotify: 'javascript:alert(1)' } }],
     ['an intent link', { links: { spotify: 'intent://scan/#Intent;end' } }],
+    ['a link on another host', { links: { spotify: 'https://example.com/track/1' } }],
+    [
+      'a link filed under the wrong service',
+      { links: { youtube: 'https://open.spotify.com/track/0000000000000000000000' } },
+    ],
     ['a link that is not a URL', { links: { spotify: 'open.spotify.com' } }],
     ['an invalid mbid', { mbid: 'not-a-uuid' }],
   ])('rejects %s', (_label, change) => {
