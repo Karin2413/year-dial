@@ -1,0 +1,16 @@
+{
+  "categoryId": "guilty",
+  "version": 1,
+  "songs": [
+    {
+      "id": "s_wdkjif07",
+      "title": "Hello",
+      "artist": "Adele",
+      "year": 2015,
+      "links": {
+        "spotify": "https://open.spotify.com/intl-nl/track/1Yk0cQdMLx5RzzFTYwmuld",
+        "youtube": "https://www.youtube.com/watch?v=YQHsXMglC9A"
+      }
+    }
+  ]
+}

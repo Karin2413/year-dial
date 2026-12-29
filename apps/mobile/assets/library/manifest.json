@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "2026.12.29-1",
+  "generatedAt": "2026-12-29T11:00:38Z",
+  "categories": [
+    {
+      "id": "guilty",
+      "title": "Guilty pleasures",
+      "description": "Cheesy hits you secretly love",
+      "version": 1,
+      "songCount": 1,
+      "packId": null,
+      "file": "categories/guilty.1.json",
+      "sha256": "21b05f8560c1f359c7bfb54547b63dcaaee7b57624fa85a0d1e984ff9ff30cb4"
+    }
+  ]
+}
