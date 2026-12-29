@@ -3,8 +3,9 @@ import type { MusicService } from '@year-dial/core';
 import type { SongInput, SongStatus } from '../shared/rules';
 import type { RecordingSummary, YearSuggestion } from '../server/musicbrainz';
 import type { CategorySummary, SongListItem, SongRecord } from '../server/songs';
+import type { PublishPreview, PublishResult } from '../server/publish';
 
-export type { CategorySummary, RecordingSummary, SongListItem };
+export type { CategorySummary, PublishPreview, PublishResult, RecordingSummary, SongListItem };
 export type { SongRecord, YearSuggestion };
 
 export interface RecordingDetail {
@@ -68,4 +69,6 @@ export const api = {
   search: (q: string) => call<RecordingSummary[]>('GET', `/api/mb/search${query({ q })}`),
   recording: (mbid: string) =>
     call<RecordingDetail>('GET', `/api/mb/recording/${encodeURIComponent(mbid)}`),
+  publishPreview: () => call<PublishPreview>('GET', '/api/publish/preview'),
+  publish: () => call<PublishResult>('POST', '/api/publish', {}),
 };

@@ -5,7 +5,11 @@ import { openDb } from './db';
 const host = '127.0.0.1:5174';
 
 describe('local-only protection', () => {
-  const app = buildApp({ db: openDb(':memory:'), musicBrainz: null });
+  const app = buildApp({
+    db: openDb(':memory:'),
+    musicBrainz: null,
+    targets: { site: 'unused', seed: 'unused' },
+  });
 
   it('answers on the local host names', async () => {
     const response = await app.inject({ url: '/api/categories', headers: { host } });

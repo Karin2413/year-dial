@@ -8,7 +8,7 @@ const db = openDb(config.dbPath);
 const musicBrainz = config.contactUrl
   ? createMusicBrainzClient({ db, contactUrl: config.contactUrl })
   : null;
-const app = buildApp({ db, musicBrainz });
+const app = buildApp({ db, musicBrainz, targets: config.targets });
 
 await app.listen({ host: '127.0.0.1', port: API_PORT });
 process.stdout.write(

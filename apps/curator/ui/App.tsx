@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, type CategorySummary } from './api';
+import { PublishScreen } from './PublishScreen';
 import { SearchScreen } from './SearchScreen';
 import { SongEditor, type EditorStart } from './SongEditor';
 import { SongList } from './SongList';
 
-type Tab = 'songs' | 'search';
+type Tab = 'songs' | 'search' | 'publish';
 type View = { kind: Tab } | { kind: 'edit'; start: EditorStart };
 
 const TABS: Array<{ kind: Tab; label: string }> = [
   { kind: 'songs', label: 'Songs' },
   { kind: 'search', label: 'Add song' },
+  { kind: 'publish', label: 'Publish' },
 ];
 
 export function App() {
@@ -95,6 +97,7 @@ export function App() {
             }
           />
         )}
+        {view.kind === 'publish' && <PublishScreen onPublished={refreshCategories} />}
         {view.kind === 'edit' && (
           <SongEditor
             key={JSON.stringify(view.start)}

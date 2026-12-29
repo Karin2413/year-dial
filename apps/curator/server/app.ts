@@ -10,6 +10,7 @@ import {
   summarize,
   type MusicBrainzClient,
 } from './musicbrainz';
+import { previewPublish, publish, type PublishTargets } from './publish';
 import {
   categorySummaries,
   createSong,
@@ -25,6 +26,8 @@ export interface AppDeps {
   db: Db;
   /** Null when MB_CONTACT_URL is not set: search is then switched off. */
   musicBrainz: MusicBrainzClient | null;
+  /** Where publish writes the library. */
+  targets: PublishTargets;
 }
 
 const LOCAL_HOSTS = ['127.0.0.1', 'localhost'].flatMap((host) =>
@@ -46,7 +49,7 @@ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
 }
 
 export function buildApp(deps: AppDeps): FastifyInstance {
-  const { db, musicBrainz } = deps;
+  const { db, musicBrainz, targets } = deps;
   const app = Fastify();
 
   // The server only listens on 127.0.0.1, but a web page in the same browser could still call
@@ -129,6 +132,10 @@ export function buildApp(deps: AppDeps): FastifyInstance {
     const { status } = parse(statusBodySchema, request.body);
     return setStatus(db, id, status);
   });
+
+  app.get('/api/publish/preview', async () => previewPublish(db, targets));
+
+  app.post('/api/publish', async () => publish(db, targets));
 
   return app;
 }

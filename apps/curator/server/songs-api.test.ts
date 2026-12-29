@@ -24,7 +24,7 @@ function setup(withMusicBrainz = false) {
         sleep: () => Promise.resolve(),
       })
     : null;
-  return buildApp({ db, musicBrainz });
+  return buildApp({ db, musicBrainz, targets: { site: 'unused', seed: 'unused' } });
 }
 
 function draft(overrides: Partial<SongInput> = {}): SongInput {
