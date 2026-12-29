@@ -12,7 +12,7 @@ _Last updated: 2026-12-29_
 | 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
 | 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
 | 6 · Planning documents | ✅ PLAN.md approved |
-| 7 · Implementation | ⏳ M2 almost done: T2.5 needs a first publish |
+| 7 · Implementation | ⏳ M2 done; next M3 (songs, owner) and M4 (mobile foundation) |
 
 ## Milestones
 
@@ -20,8 +20,8 @@ _Last updated: 2026-12-29_
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
 | M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main`, CI green (confirmed by owner) |
-| M2 | Curator tool | ⏳ | T2.1–T2.4 done, CI green. T2.5 hosting live; its last check waits for the first published song |
-| M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
+| M2 | Curator tool | ✅ | T2.1–T2.5 done, on `main`. Library live at `https://year-dial.b96karin.workers.dev` |
+| M3 | Seed library content | ⏳ | Owner task. Target about 100 songs per category. 1 song so far (Guilty pleasures) |
 | M4 | Mobile foundation | ⬜ | |
 | M5 | Game flow | ⬜ | |
 | M6 | Library sync and offline | ⬜ | |
@@ -55,3 +55,4 @@ _Last updated: 2026-12-29_
 - 2026-12-29: T2.3 song editor done: song list with counts per category, MusicBrainz search, editor with evidence table, live link checks, "Year verified", categories and notes. Changing the year unticks "Year verified". Approval needs a verified year and at least one *allowed* link; the same rules run in the UI and the API (`apps/curator/shared/rules.ts`). Adding a song by hand also works.
 - 2026-12-29: T2.4 publish done. Writes `library-site/v1/` (+ `_headers`) and `apps/mobile/assets/library/`; versions go up only when a category's songs change (compared with the last published file, so no schema change was needed); `libraryVersion` is `YYYY.MM.DD-n`. 220 tests in total (53 curator, 167 core). Checked in the browser: add by hand, approve, MusicBrainz flow (against fixtures) and publish (into a scratch folder). Not yet tried against the live MusicBrainz.
 - 2026-12-29: T2.5 hosting live at `https://year-dial.b96karin.workers.dev`. The Cloudflare dashboard created Workers projects rather than Pages, so the owner approved decision D6: Cloudflare Workers static files, configured by the root `wrangler.jsonc` (assets only, no Worker script). Checked live: the start page answers 200, `X-Content-Type-Options: nosniff` applies everywhere, `/v1/manifest.json` gets `Cache-Control: public, max-age=300`, and `_headers` itself is not served. Still to check: the manifest and category files after the first publish.
+- 2026-12-29: T2.5 done. First publish, library `2026.12.29-1` (Guilty pleasures v1, 1 song), pushed and deployed. Live check: `/v1/manifest.json` 200 `application/json` with `Cache-Control: public, max-age=300`; `/v1/categories/guilty.1.json` 200 with `public, max-age=31536000, immutable`; both files are byte-identical to the repository and the sha256 matches the manifest. M2 complete.
