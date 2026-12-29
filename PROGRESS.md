@@ -19,7 +19,7 @@ _Last updated: 2026-12-29_
 | M | Name | Status | Notes |
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
-| M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main` |
+| M1 | Core engine | ✅ | T1.1–T1.5 done, merged to `main`, CI green (confirmed by owner) |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
