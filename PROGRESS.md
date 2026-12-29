@@ -19,7 +19,7 @@ _Last updated: 2026-12-29_
 | M | Name | Status | Notes |
 |---|---|---|---|
 | M0 | Repo, tooling, CI | ✅ | CI green on GitHub (confirmed by owner). Branch protection not set |
-| M1 | Core engine | ⏳ | T1.1–T1.3 done (branch `m1-core-engine`). T1.4 and T1.5 open |
+| M1 | Core engine | ⏳ | T1.1–T1.4 done (branch `m1-core-engine`). T1.5 open |
 | M2 | Curator tool | ⬜ | |
 | M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
 | M4 | Mobile foundation | ⬜ | |
@@ -48,3 +48,4 @@ _Last updated: 2026-12-29_
 - 2026-12-29: T1.1 schemas done (49 tests). Links are only checked for `https:` until T1.2 adds the host allow-list to the schema.
 - 2026-12-29: T1.2 link allow-list and fallback order done (93 tests in core). The song schema now enforces the allow-list.
 - 2026-12-29: T1.3 scoring done (112 tests in core). `totals` takes the team list as well as the rounds, so teams without points still appear.
+- 2026-12-29: T1.4 song selection done (124 tests in core). Signatures differ a little from PLAN.md: `buildPool(categories)` and `drawSongs(pool, history, count, rng)`, because the no-repeat rule needs the game length and the link fallback makes the preferred service irrelevant for the pool.
