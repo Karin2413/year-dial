@@ -1,0 +1,47 @@
+# Progress
+
+_Last updated: 2026-12-29_
+
+## Phases
+
+| Phase | Status |
+|---|---|
+| 1 · APK analysis | ✅ Done ([APK_ANALYSIS.md](APK_ANALYSIS.md)) |
+| 2 · Product discovery | ✅ Done |
+| 3 · Product concept | ✅ Approved ([PRODUCT.md](PRODUCT.md)) |
+| 4 · Visual direction | ✅ F · Disco Jukebox approved ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [design canvas](https://claude.ai/artifact/HrQTN3nX2PvJ6QqGjg6jXb)) |
+| 5 · Architecture | ✅ Approved ([ARCHITECTURE.md](ARCHITECTURE.md)) |
+| 6 · Planning documents | ✅ PLAN.md approved |
+| 7 · Implementation | ⏳ Started (M0) |
+
+## Milestones
+
+| M | Name | Status | Notes |
+|---|---|---|---|
+| M0 | Repo, tooling, CI | ⏳ | T0.1 done. T0.2: local commit done, GitHub repository and push still open. T0.3 (CI) open |
+| M1 | Core engine | ⬜ | |
+| M2 | Curator tool | ⬜ | |
+| M3 | Seed library content | ⬜ | Owner task. Target about 100 songs per category |
+| M4 | Mobile foundation | ⬜ | |
+| M5 | Game flow | ⬜ | |
+| M6 | Library sync and offline | ⬜ | |
+| M7 | Polish | ⬜ | |
+| M8 | Recap and share | ⬜ | Should have |
+| M9 | Ads and consent | ⬜ | Should have |
+| M10 | Purchases and packs | ⬜ | Should have |
+| M11 | Release preparation | ⬜ | |
+
+## Open decisions (owner)
+
+| # | Decision | Needed by |
+|---|---|---|
+| O1 | Final app name and **permanent** Android package id | T11.1 (before the first Play upload) |
+| O2 | Crash reporting: legitimate interest or behind consent | T11.3 |
+| O3 | Whether to show service logos on play buttons (check each brand's rules) or keep icon + text | T11.2 |
+| O4 | Pack themes and prices | T10.1 |
+
+## Log
+
+- 2026-12-29: Discovery completed. The Spotify Developer Policy bans games and quizzes, so the decision is no Spotify API and links only. Concept, design (F) and architecture approved. Planning documents written.
+- 2026-12-29: T0.1 workspace scaffold done. `lint`, `typecheck`, `test`, `format:check` pass (no tests exist yet); `npm audit` reports 0 vulnerabilities (Vitest upgraded to 5). Model switched to Sonnet for routine work.
+- Environment notes: Node 26 is installed, the plan and `.nvmrc` say 24 LTS. Java and Android tools are not installed (needed from M4). The project folder is inside OneDrive, which also syncs `node_modules`.
